@@ -19,27 +19,7 @@
 
 ## 2. Структура проекта
 
-FastAPI_Project/
-│
-├── todo_app/
-│   ├── data/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── database.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   └── .dockerignore
-│
-├── shorturl_app/
-│   ├── data/
-│   ├── __init__.py
-│   ├── main.py
-│   ├── database.py
-│   ├── requirements.txt
-│   ├── Dockerfile
-│   └── .dockerignore
-│
-└── .gitignore
+<img width="202" height="433" alt="image" src="https://github.com/user-attachments/assets/59959e18-4080-48f5-ba3c-fac22d1f40f1" />
 
 
 ## 3. ToDo Service
