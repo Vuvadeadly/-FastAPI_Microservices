@@ -221,73 +221,31 @@ docker ps
 
 Данные сохраняются при остановке, удалении и повторном создании контейнеров, если подключается тот же именованный том.
 
-## 7. Публикация образов на Docker Hub
+## 7. Запуск опубликованных образов с Docker Hub
 
-После авторизации в Docker Hub выполните следующие команды.
+Для быстрого запуска микросервисов можно использовать готовые Docker-образы, опубликованные в Docker Hub.
 
-Авторизация:
-
-```powershell
-docker login
-```
-
-Сборка образов с именем пользователя Docker Hub:
+### ToDo Service
 
 ```powershell
-docker build -t DOCKERHUB_USERNAME/todo-service:latest -f todo_app/Dockerfile todo_app
-
-docker build -t DOCKERHUB_USERNAME/shorturl-service:latest -f shorturl_app/Dockerfile shorturl_app
+docker run -d -p 8000:80 -v todo_data:/app/data --name todo-container vuvadeadly/todo-service:latest
 ```
 
-Публикация образов:
+### Short URL Service
 
 ```powershell
-docker push DOCKERHUB_USERNAME/todo-service:latest
-
-docker push DOCKERHUB_USERNAME/shorturl-service:latest
+docker run -d -p 8001:80 -v shorturl_data:/app/data --name shorturl-container vuvadeadly/shorturl-service:latest
 ```
 
-### Запуск опубликованных образов
+Docker автоматически загрузит образы из Docker Hub, если они отсутствуют на компьютере.
 
-ToDo Service:
+После запуска документация API доступна по адресам:
 
-```powershell
-docker run -d -p 8000:80 -v todo_data:/app/data --name todo-container DOCKERHUB_USERNAME/todo-service:latest
-```
+- ToDo Service: http://localhost:8000/docs
+- Short URL Service: http://localhost:8001/docs
 
-Short URL Service:
 
-```powershell
-docker run -d -p 8001:80 -v shorturl_data:/app/data --name shorturl-container DOCKERHUB_USERNAME/shorturl-service:latest
-```
-
-В командах `DOCKERHUB_USERNAME` необходимо указать имя пользователя Docker Hub.
-
-## 8. Тестирование
-
-Работоспособность микросервисов проверялась с помощью интерактивной документации Swagger (`/docs`).
-
-В ходе тестирования выполнены следующие проверки:
-
-**ToDo Service:**
-- Создание задачи.
-- Получение списка задач.
-- Получение задачи по ID.
-- Обновление задачи.
-- Удаление задачи.
-- Проверка валидации некорректных данных.
-- Проверка сохранения данных после пересоздания Docker-контейнера.
-
-**Short URL Service:**
-- Создание короткой ссылки.
-- Получение информации о ссылке.
-- Перенаправление на исходный URL.
-- Проверка обработки несуществующего идентификатора.
-- Проверка сохранения ссылок после пересоздания Docker-контейнера.
-
-Для обоих сервисов проверена работа SQLite и сохранение данных с помощью именованных Docker Volumes.
-
-## 9. Ссылки на проект
+## 8. Ссылки на проект
 
 **GitHub Repository:**
 
